@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TeamControl - Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">TC</div>
+      <div class="title">TeamControl</div>
+    </div>
+    <nav class="menu">
+      <button id="nav-dashboard" class="navbtn active">Inicio</button>
+      <button id="nav-personal" class="navbtn">Personal</button>
+      <button id="nav-equipos" class="navbtn">Equipos</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="dashboard" class="panel">
+      <h2>Resumen</h2>
+      <div class="indicators">
+        <div class="card"><div class="num" id="total-equipos">--</div><div class="label">Total equipos</div></div>
+        <div class="card"><div class="num" id="equipos-vencer">--</div><div class="label">Próx a vencer</div></div>
+        <div class="card"><div class="num" id="personal-activo">--</div><div class="label">Personal activo</div></div>
+        <div class="card"><div class="num" id="brigadas-act">--</div><div class="label">Brigadas activas</div></div>
+      </div>
+      <div class="panel-section">
+        <h3>Últimos movimientos (simulados)</h3>
+        <ul id="movements" class="list"></ul>
+      </div>
+    </section>
+
+    <section id="personal" class="panel hidden">
+      <div class="panel-header">
+        <h2>Personal</h2>
+        <div>
+          <input id="search-personal" placeholder="Buscar por RUT o nombre" />
+          <button id="add-person">Nuevo</button>
+        </div>
+      </div>
+      <table id="table-personal" class="table">
+        <thead><tr><th>RUT</th><th>Nombre</th><th>Cargo</th><th>Estado</th><th>Brigada</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="equipos" class="panel hidden">
+      <div class="panel-header">
+        <h2>Equipos</h2>
+        <div>
+          <input id="search-equipos" placeholder="Buscar por código, serial o descripción" />
+          <button id="add-equipo">Nuevo</button>
+        </div>
+      </div>
+      <table id="table-equipos" class="table">
+        <thead><tr><th>Código</th><th>Serial</th><th>Descripción</th><th>Tipo</th><th>Estado</th><th>Vencimiento</th><th>Próx valid.</th><th>Asignado a</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modal-title">Asignar equipo</h3>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modal-cancel">Cancelar</button>
+        <button id="modal-save">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">Demo corporativa y sobria — TeamControl (simulación)</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
